@@ -1,11 +1,24 @@
-import json
-import random
-from datetime import datetime
-from pathlib import Path
-from cli.cli import * 
-from dificuldades.dificuldades import *
-from persistência_De_Dados.persistencia_de_dados import * 
-from regras_e_tabuleiro.regras_e_tabuleiro import *
+from cli.cli import (
+    menu_principal,
+    mostrar_tabuleiro,
+    pedir_jogada_humano,
+    escolher_dificuldade
+)
+
+from dificuldades.dificuldades import escolher_jogada
+
+from persistência_De_Dados.persistencia_de_dados import (
+    carregar_dados,
+    guardar_preferencia,
+    guardar_partida,
+    mostrar_estatisticas
+)
+
+from regras_e_tabuleiro.regras_e_tabuleiro import (
+    criar_tabuleiro,
+    aplicar_jogada,
+    verificar_vencedor
+)
 
 def jogar_partida(dificuldade):
     tabuleiro = criar_tabuleiro()
