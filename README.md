@@ -152,13 +152,38 @@ O desenvolvimento deverá respeitar os seguintes requisitos:
 
 As instruções de instalação, configuração e execução serão disponibilizadas após a implementação do primeiro protótipo funcional.
 
-## 10. Estado do Desenvolvimento
+## 10. Estado do Desenvolvimento — Sprint 2 (v0.2)
 
-O projeto encontra-se organizado de acordo com o planeamento definido para a unidade curricular de Fundamentos de Programação.
+O projeto TicTacPy evoluiu da versão inicial v0.1 para um protótipo funcional em Python, executado através do terminal (CLI).
 
-As funcionalidades, módulos e componentes descritos neste documento representam a especificação prevista para o desenvolvimento da aplicação.
+### Funcionalidades implementadas
 
-O estado de implementação será atualizado ao longo das diferentes etapas do projeto.
+- Tabuleiro de 3×3 com validação de jogadas.
+- Deteção de vitória, derrota e empate.
+- Modo fácil com jogadas aleatórias.
+- Modo médio com estratégia de decisão baseada em regras.
+- Menu interativo no terminal.
+- Registo de partidas, estatísticas e preferências em JSON.
+- Organização do código em módulos e pacotes Python.
+- Tratamento de entradas inválidas.
+
+### Estrutura atual
+
+- `main.py` — execução e controlo das partidas.
+- `cli/` — interface do terminal.
+- `dificuldades/` — estratégias do computador.
+- `regras_e_tabuleiro/` — lógica e regras do jogo.
+- `persistência_De_Dados/` — histórico e estatísticas.
+
+### Testes realizados
+
+Foram realizadas partidas completas nos modos fácil e médio, verificando o funcionamento das jogadas, a deteção dos resultados e a atualização das estatísticas.
+
+Foi também confirmada a persistência dos dados após fechar e reiniciar a aplicação.
+
+### Próximas etapas
+
+Nos Sprints 3 e 4 estão previstas melhorias na inteligência artificial, testes adicionais, aperfeiçoamento da interface e preparação da versão final.
 
 ## 11. Contexto Académico
 
