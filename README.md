@@ -6,7 +6,7 @@
 
 O TicTacPy consiste no desenvolvimento de uma aplicação baseada no tradicional Jogo do Galo, utilizando a linguagem de programação Python.
 
-A aplicação permitirá ao utilizador disputar partidas contra um adversário controlado pelo computador, num tabuleiro de dimensões 3 × 3, com possibilidade de selecionar diferentes níveis de dificuldade e consultar informações relativas ao seu desempenho.
+A aplicação permite ao utilizador disputar partidas contra um adversário controlado pelo computador, num tabuleiro de dimensões 3 × 3, com possibilidade de selecionar diferentes níveis de dificuldade e consultar informações relativas ao seu desempenho.
 
 O desenvolvimento do projeto tem como principais objetivos a aplicação de conceitos de programação modular, estruturas de dados, algoritmos de decisão, validação de dados e persistência de informação.
 
@@ -19,7 +19,7 @@ Os principais objetivos do projeto são:
 - Implementar as regras e a lógica de funcionamento do Jogo do Galo.
 - Desenvolver um sistema de interação entre o utilizador e o computador.
 - Implementar diferentes níveis de dificuldade.
-- Desenvolver uma estratégia de decisão baseada no algoritmo Minimax.
+- Desenvolver uma estratégia de decisão baseada em regras de prioridade.
 - Implementar mecanismos de validação e tratamento de entradas inválidas.
 - Registar e consultar o histórico de partidas.
 - Implementar um sistema de persistência de dados.
@@ -41,7 +41,7 @@ As funcionalidades previstas para a aplicação encontram-se organizadas de acor
 ### 3.2. Funcionalidades planeadas
 
 - Seleção de níveis de dificuldade.
-- Implementação do algoritmo Minimax.
+- Implementação de estratégia de decisão baseada em regras de prioridade.
 - Registo e consulta do histórico de partidas.
 - Apresentação de estatísticas de desempenho.
 - Configuração das opções da aplicação.
@@ -55,40 +55,42 @@ As funcionalidades previstas para a aplicação encontram-se organizadas de acor
 
 ## 4. Inteligência do Jogo
 
-O adversário controlado pelo computador deverá utilizar diferentes estratégias de decisão, correspondentes aos níveis de dificuldade disponíveis.
+O adversário controlado pelo computador utiliza um algoritmo de **decisão baseado em regras de prioridade**, correspondente ao nível de dificuldade selecionado.
 
-A implementação encontra-se planeada da seguinte forma:
-
-| Nível | Estratégia prevista |
+| Nível | Estratégia |
 |---|---|
 | Fácil | Seleção aleatória de posições disponíveis. |
-| Intermédio | Estratégia de decisão baseada em regras. |
-| Difícil | Algoritmo Minimax. |
+| Médio | Decisão baseada em regras de prioridade (vencer → bloquear → centro → canto → aleatório). |
 
-O algoritmo Minimax será utilizado para analisar as possíveis sequências de jogadas e selecionar decisões que maximizem a possibilidade de vitória do computador, considerando também as respostas do adversário.
+### Regras de prioridade (nível médio)
+
+1. **Vencer** — se existir uma jogada que complete três em linha, jogar nessa posição.
+2. **Bloquear** — se o adversário puder completar três em linha, bloquear essa posição.
+3. **Centro** — ocupar o centro do tabuleiro, se disponível.
+4. **Canto oposto** — ocupar o canto oposto ao do adversário, para evitar armadilhas.
+5. **Canto livre** — ocupar qualquer canto disponível.
+6. **Aleatório** — jogada aleatória entre as posições restantes.
 
 ## 5. Arquitetura do Projeto
 
-A aplicação será desenvolvida segundo uma arquitetura modular, separando a lógica do jogo, a interface, os mecanismos de decisão e a gestão de dados.
+A aplicação é desenvolvida segundo uma arquitetura modular, separando a lógica do jogo, a interface, os mecanismos de decisão e a gestão de dados.
 
-### 5.1. Estrutura prevista
+### 5.1. Estrutura atual
 
 ```text
 TicTacPy/
 │
 ├── main.py
-├── interface.py
-├── jogo.py
-├── ia.py
-├── dados.py
-│
-├── data/
-│   └── historico.json
-│
-├── tests/
-│
-├── README.md
-└── .gitignore
+├── cli/
+│   └── cli.py
+├── dificuldades/
+│   └── dificuldades.py
+├── regras_e_tabuleiro/
+│   └── regras_e_tabuleiro.py
+├── persistência_De_Dados/
+│   ├── persistencia_de_dados.py
+│   └── tictacpy_dados.json
+└── README.md
 ```
 
 ### 5.2. Descrição dos módulos
@@ -96,12 +98,10 @@ TicTacPy/
 | Módulo | Responsabilidade |
 |---|---|
 | `main.py` | Inicialização da aplicação e gestão do ciclo principal. |
-| `interface.py` | Gestão dos menus, apresentação do tabuleiro e comunicação com o utilizador. |
-| `jogo.py` | Implementação das regras, gestão do estado do tabuleiro e validação das jogadas. |
-| `ia.py` | Implementação das estratégias de decisão do computador. |
-| `dados.py` | Gestão da leitura e escrita de dados, histórico e configurações. |
-
-A estrutura apresentada corresponde à arquitetura preliminar e poderá ser ajustada durante o desenvolvimento.
+| `cli/cli.py` | Gestão dos menus, apresentação do tabuleiro e comunicação com o utilizador. |
+| `regras_e_tabuleiro/` | Implementação das regras, gestão do estado do tabuleiro e validação das jogadas. |
+| `dificuldades/` | Implementação das estratégias de decisão do computador (regras de prioridade). |
+| `persistência_De_Dados/` | Gestão da leitura e escrita de dados, histórico e configurações em JSON. |
 
 ## 6. Tecnologias e Ferramentas
 
@@ -111,8 +111,6 @@ A estrutura apresentada corresponde à arquitetura preliminar e poderá ser ajus
 | JSON | Persistência de dados. |
 | Git | Controlo de versões. |
 | GitHub | Gestão do repositório e acompanhamento do desenvolvimento. |
-
-A utilização de SQLite poderá ser considerada numa fase posterior, como alternativa ou complemento ao sistema inicial de persistência baseado em JSON.
 
 ## 7. Planeamento do Desenvolvimento
 
@@ -126,8 +124,6 @@ O desenvolvimento encontra-se organizado em quatro sprints.
 | Sprint 4 | Até 08/01/2027 | Finalização, documentação e preparação da apresentação. |
 
 ### 7.1. Identificação das versões
-
-O desenvolvimento será acompanhado através de versões identificadas:
 
 - `v0.1` — Proposta e planeamento.
 - `v0.2` — Primeiro protótipo funcional.
@@ -150,7 +146,14 @@ O desenvolvimento deverá respeitar os seguintes requisitos:
 
 ## 9. Instalação e Execução
 
-As instruções de instalação, configuração e execução serão disponibilizadas após a implementação do primeiro protótipo funcional.
+```bash
+# Clonar o repositório
+git clone https://github.com/angelo314159/TicTacPy.git
+cd TicTacPy
+
+# Executar a aplicação
+python main.py
+```
 
 ## 10. Estado do Desenvolvimento — Sprint 2 (v0.2)
 
@@ -161,19 +164,11 @@ O projeto TicTacPy evoluiu da versão inicial v0.1 para um protótipo funcional 
 - Tabuleiro de 3×3 com validação de jogadas.
 - Deteção de vitória, derrota e empate.
 - Modo fácil com jogadas aleatórias.
-- Modo médio com estratégia de decisão baseada em regras.
+- Modo médio com estratégia de decisão baseada em regras de prioridade.
 - Menu interativo no terminal.
 - Registo de partidas, estatísticas e preferências em JSON.
 - Organização do código em módulos e pacotes Python.
 - Tratamento de entradas inválidas.
-
-### Estrutura atual
-
-- `main.py` — execução e controlo das partidas.
-- `cli/` — interface do terminal.
-- `dificuldades/` — estratégias do computador.
-- `regras_e_tabuleiro/` — lógica e regras do jogo.
-- `persistência_De_Dados/` — histórico e estatísticas.
 
 ### Testes realizados
 
@@ -183,7 +178,7 @@ Foi também confirmada a persistência dos dados após fechar e reiniciar a apli
 
 ### Próximas etapas
 
-Nos Sprints 3 e 4 estão previstas melhorias na inteligência artificial, testes adicionais, aperfeiçoamento da interface e preparação da versão final.
+Nos Sprints 3 e 4 estão previstas melhorias na interface, testes adicionais, aperfeiçoamento do algoritmo de decisão e preparação da versão final.
 
 ## 11. Contexto Académico
 
@@ -194,7 +189,7 @@ Nos Sprints 3 e 4 estão previstas melhorias na inteligência artificial, testes
 | Curso | Engenharia Informática e Telecomunicações |
 | Ano letivo | 2026/2027 |
 | Instituição | ESTGL |
-| Repositório | [ATUAPRIMA123/TicTacPy](https://github.com/ATUAPRIMA123/TicTacPy) |
+| Repositório | [angelo314159/TicTacPy](https://github.com/angelo314159/TicTacPy) |
 
 ---
 
