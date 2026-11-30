@@ -61,6 +61,7 @@ O adversário controlado pelo computador utiliza um algoritmo de **decisão base
 |---|---|
 | Fácil | Seleção aleatória de posições disponíveis. |
 | Médio | Decisão baseada em regras de prioridade (vencer → bloquear → centro → canto → aleatório). |
+| Difícil | Estratégia baseada em regras (vencer, bloquear, centro e cantos). |
 
 ### Regras de prioridade (nível médio)
 
