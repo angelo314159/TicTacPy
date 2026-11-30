@@ -120,7 +120,7 @@ O desenvolvimento encontra-se organizado em quatro sprints.
 |---|---|---|
 | Sprint 1 | Até 15/11/2026 | Análise de requisitos, arquitetura e planeamento. |
 | Sprint 2 | 26–27/11/2026 | Desenvolvimento do primeiro protótipo funcional. |
-| Sprint 3 | 07–11/12/2026 | Implementação das dificuldades, interface e testes. |
+| Sprint 3 | 07–11/12/2026 | Migração de CLI para aplicação web, testes e documentação. |
 | Sprint 4 | Até 08/01/2027 | Finalização, documentação e preparação da apresentação. |
 
 ### 7.1. Identificação das versões
@@ -178,7 +178,7 @@ Foi também confirmada a persistência dos dados após fechar e reiniciar a apli
 
 ### Próximas etapas
 
-Nos Sprints 3 e 4 estão previstas melhorias na interface, testes adicionais, aperfeiçoamento do algoritmo de decisão e preparação da versão final.
+Na Sprint 3 está prevista a migração da interface de CLI para aplicação web, testes adicionais e documentação preliminar. Na Sprint 4 será concluída a aplicação, documentação final e release.
 
 ## 11. Contexto Académico
 
