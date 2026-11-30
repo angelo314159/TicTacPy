@@ -103,6 +103,16 @@ TicTacPy/
 | `dificuldades/` | Implementação das estratégias de decisão do computador (regras de prioridade). |
 | `persistência_De_Dados/` | Gestão da leitura e escrita de dados, histórico e configurações em JSON. |
 
+### 5.3. Fluxo de execução
+
+```mermaid
+flowchart TD
+    A["main.py (Ciclo Principal)"] --> B["cli/cli.py (Interface)"]
+    B --> C["regras_e_tabuleiro/ (Lógica e Validação)"]
+    C --> D["dificuldades/ (Algoritmo de Regras)"]
+    A --> E["persistência_De_Dados/ (JSON)"]
+    C --> E
+```
 ## 6. Tecnologias e Ferramentas
 
 | Tecnologia | Aplicação |
