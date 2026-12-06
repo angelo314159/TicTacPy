@@ -9,3 +9,8 @@ __pycache__/
 # Ambientes virtuais
 .venv/
 venv/
+
+# Relatorios temporarios de cobertura
+.coverage
+.coverage.*
+htmlcov/
