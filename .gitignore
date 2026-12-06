@@ -1,0 +1,11 @@
+
+# Ficheiros temporários do Python
+__pycache__/
+*.pyc
+
+# Ficheiros temporários dos testes
+.pytest_cache/
+
+# Ambientes virtuais
+.venv/
+venv/
