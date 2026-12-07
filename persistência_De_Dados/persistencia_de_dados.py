@@ -57,7 +57,11 @@ def guardar_partida(vencedor, dificuldade):
 
 def obter_estatisticas():
     """Calcula as vitórias, derrotas e empates do histórico."""
-    partidas = carregar_dados()["historico"]
+    partidas = []
+    for entrada in carregar_dados()["historico"]:
+        if isinstance(entrada, dict):
+            partidas.append(entrada)
+
     return {
         "total": len(partidas),
         "vitorias": sum(1 for p in partidas if p.get("vencedor") == "humano"),
