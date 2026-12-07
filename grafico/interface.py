@@ -14,6 +14,7 @@ class Interface:
     """Coordena a janela, os eventos do rato e o desenho no ecrã."""
 
     def __init__(self):
+        """Inicializa a janela, o estado do jogo e os botões da interface."""
         pygame.init()
         pygame.display.set_caption("TicTacPy | Neon Edition — v0.3")
         self.janela = pygame.display.set_mode((LARGURA, ALTURA))
@@ -34,6 +35,7 @@ class Interface:
         self.medio = Botao(806, 511, 145, 52, "MÉDIO")
 
     def tratar_clique(self, posicao, momento):
+        """Executa a ação associada ao botão ou à casa clicada."""
         # Enquanto a confirmação está aberta, não se pode jogar nem mudar de ecrã.
         if self.confirmar_reposicao:
             if self.cancelar_reset.foi_clicado(posicao):
@@ -68,6 +70,7 @@ class Interface:
             self.jogo.jogar_humano(indice_clicado(posicao), momento)
 
     def tratar_eventos(self, momento):
+        """Processa os eventos da janela, do teclado e do rato."""
         for evento in pygame.event.get():
             if evento.type == pygame.QUIT:
                 self.ativo = False
@@ -82,6 +85,7 @@ class Interface:
                 self.tratar_clique(evento.pos, momento)
 
     def desenhar_menu(self, rato):
+        """Desenha o menu principal e os respetivos botões."""
         brilho(self.janela, (522, 260), CIANO, 190)
         texto(self.janela, "O JOGO DO GALO", 20, SUAVE, 525, 188,
               centro=True, negrito=True)
@@ -94,6 +98,7 @@ class Interface:
         texto(self.janela, "Versão 0.3", 14, SUAVE, 525, 613, centro=True)
 
     def desenhar_jogo(self, rato, momento):
+        """Desenha o tabuleiro, o estado da partida e as estatísticas."""
         jogo = self.jogo
         barra_estado(self.janela, jogo.tabuleiro, jogo.resultado,
                      jogo.vez_pc, jogo.dificuldade)
@@ -156,6 +161,7 @@ class Interface:
         self.confirmar_reset.desenhar(self.janela, rato)
 
     def executar(self):
+        """Executa o ciclo principal da interface até o utilizador sair."""
         while self.ativo:
             momento = pygame.time.get_ticks()
             rato = pygame.mouse.get_pos()

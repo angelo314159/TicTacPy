@@ -6,10 +6,12 @@ FICHEIRO_DADOS = Path(__file__).resolve().parent / "tictacpy_dados.json"
 
 
 def dados_iniciais():
+    """Cria a estrutura inicial dos dados do jogo."""
     return {"historico": [], "preferencias": {"dificuldade": "facil"}}
 
 
 def carregar_dados():
+    """Carrega os dados do ficheiro JSON ou utiliza os valores iniciais."""
     if not FICHEIRO_DADOS.exists():
         return dados_iniciais()
     try:
@@ -25,6 +27,7 @@ def carregar_dados():
 
 
 def guardar_dados(dados):
+    """Guarda os dados no ficheiro JSON."""
     try:
         with FICHEIRO_DADOS.open("w", encoding="utf-8") as ficheiro:
             json.dump(dados, ficheiro, indent=4, ensure_ascii=False)
@@ -35,12 +38,14 @@ def guardar_dados(dados):
 
 
 def guardar_preferencia(dificuldade):
+    """Guarda a dificuldade escolhida pelo jogador."""
     dados = carregar_dados()
     dados["preferencias"]["dificuldade"] = dificuldade
     guardar_dados(dados)
 
 
 def guardar_partida(vencedor, dificuldade):
+    """Regista o resultado de uma partida no histórico."""
     dados = carregar_dados()
     dados["historico"].append({
         "data": datetime.now().strftime("%Y-%m-%d %H:%M"),
@@ -51,6 +56,7 @@ def guardar_partida(vencedor, dificuldade):
 
 
 def obter_estatisticas():
+    """Calcula as vitórias, derrotas e empates do histórico."""
     partidas = carregar_dados()["historico"]
     return {
         "total": len(partidas),
@@ -61,6 +67,7 @@ def obter_estatisticas():
 
 
 def mostrar_estatisticas():
+    """Apresenta as estatísticas do jogador no terminal."""
     est = obter_estatisticas()
     print("\n--- Estatísticas ---")
     print("Total de partidas:", est["total"])
@@ -68,4 +75,3 @@ def mostrar_estatisticas():
     print("Derrotas:", est["derrotas"])
     print("Empates:", est["empates"])
     input("\nPrime Enter para voltar ao menu...")
-

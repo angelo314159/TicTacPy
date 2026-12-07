@@ -11,6 +11,7 @@ class Jogo:
     """Concentra o estado e as regras da partida sem duplicar os módulos existentes."""
 
     def __init__(self):
+        """Carrega as preferências e prepara uma nova partida."""
         dados = carregar_dados()
         self.dificuldade = dados.get("preferencias", {}).get("dificuldade", "facil")
         if self.dificuldade not in ("facil", "medio"):
@@ -19,6 +20,7 @@ class Jogo:
         self.nova_partida()
 
     def nova_partida(self):
+        """Repõe o tabuleiro e os marcadores para iniciar uma partida."""
         self.tabuleiro = criar_tabuleiro()
         self.resultado = None
         self.vez_pc = False
@@ -37,12 +39,14 @@ class Jogo:
         return True
 
     def mudar_dificuldade(self, dificuldade):
+        """Guarda uma dificuldade válida e inicia uma nova partida."""
         if dificuldade in ("facil", "medio") and dificuldade != self.dificuldade:
             self.dificuldade = dificuldade
             guardar_preferencia(dificuldade)
             self.nova_partida()
 
     def verificar_fim(self, momento):
+        """Regista o resultado da partida quando esta termina."""
         # O resultado só é guardado uma vez, no momento em que a partida termina.
         if self.resultado is not None:
             return
@@ -55,6 +59,7 @@ class Jogo:
         self.hora_fim = momento
 
     def jogar_humano(self, indice, momento):
+        """Aplica uma jogada válida do jogador e agenda a resposta do computador."""
         if self.resultado is not None or self.vez_pc or indice is None:
             return
         if aplicar_jogada(self.tabuleiro, indice, "X"):
@@ -65,6 +70,7 @@ class Jogo:
                 self.hora_pc = momento + 460
 
     def atualizar(self, momento):
+        """Executa a jogada do computador quando chega a sua vez."""
         if not self.vez_pc or self.resultado is not None or momento < self.hora_pc:
             return
         indice = escolher_jogada(self.tabuleiro, self.dificuldade, "O", "X")

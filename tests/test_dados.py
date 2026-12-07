@@ -4,6 +4,7 @@ from persistência_De_Dados import persistencia_de_dados as dados
 
 
 def test_historico_e_estatisticas(tmp_path, monkeypatch):
+    """Verifica o registo de partidas e o cálculo das estatísticas."""
     ficheiro_teste = tmp_path / "dados_teste.json"
     monkeypatch.setattr(dados, "FICHEIRO_DADOS", ficheiro_teste)
 
@@ -18,6 +19,7 @@ def test_historico_e_estatisticas(tmp_path, monkeypatch):
 
 
 def test_guardar_preferencia(tmp_path, monkeypatch):
+    """Verifica que a dificuldade escolhida fica guardada."""
     monkeypatch.setattr(dados, "FICHEIRO_DADOS", tmp_path / "dados.json")
     dados.guardar_preferencia("medio")
     assert dados.carregar_dados()["preferencias"]["dificuldade"] == "medio"

@@ -21,6 +21,7 @@ from regras_e_tabuleiro.regras_e_tabuleiro import (
 )
 
 def jogar_partida(dificuldade):
+    """Conduz uma partida no terminal com a dificuldade indicada."""
     tabuleiro = criar_tabuleiro()
     simbolo_humano = "X"
     simbolo_pc = "O"
@@ -60,6 +61,7 @@ def jogar_partida(dificuldade):
 
 
 def main():
+    """Apresenta o menu e encaminha as opções da aplicação de terminal."""
     while True:
         opcao = menu_principal()
         if opcao == "1":

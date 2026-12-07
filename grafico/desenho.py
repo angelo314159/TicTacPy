@@ -31,6 +31,7 @@ def fonte(tamanho, negrito=False):
 
 
 def texto(superficie, mensagem, tamanho, cor, x, y, centro=False, negrito=False):
+    """Escreve uma mensagem na superfície, na posição indicada."""
     imagem = fonte(tamanho, negrito).render(str(mensagem), True, cor)
     retangulo = imagem.get_rect()
     if centro:
@@ -41,6 +42,7 @@ def texto(superficie, mensagem, tamanho, cor, x, y, centro=False, negrito=False)
 
 
 def caixa(superficie, retangulo, cor, contorno=None, raio=20):
+    """Desenha uma caixa arredondada com contorno opcional."""
     pygame.draw.rect(superficie, cor, retangulo, border_radius=raio)
     if contorno is not None:
         pygame.draw.rect(superficie, contorno, retangulo, width=1, border_radius=raio)
@@ -56,6 +58,7 @@ def brilho(superficie, centro, cor, raio):
 
 
 def gradiente(superficie):
+    """Desenha o fundo da janela com gradiente e efeitos decorativos."""
     for y in range(ALTURA):
         n = y / ALTURA
         cor = (int(8 + 5 * n), int(13 + 8 * n), int(30 + 15 * n))
@@ -70,6 +73,7 @@ def gradiente(superficie):
 
 
 def desenhar_x(superficie, centro, cor, progresso):
+    """Desenha um X com animação de aparecimento."""
     cx, cy = centro
     r = 32 * progresso
     pygame.draw.line(superficie, cor, (cx - r, cy - r), (cx + r, cy + r), 9)
@@ -77,18 +81,21 @@ def desenhar_x(superficie, centro, cor, progresso):
 
 
 def desenhar_o(superficie, centro, cor, progresso):
+    """Desenha um O progressivamente, formando um arco."""
     if progresso > 0:
         pygame.draw.arc(superficie, cor, (centro[0] - 34, centro[1] - 34, 68, 68),
                         0, 2 * math.pi * min(progresso, 0.999), 9)
 
 
 def casa_retangulo(indice):
+    """Devolve o retângulo correspondente a uma casa do tabuleiro."""
     linha, coluna = divmod(indice, 3)
     return pygame.Rect(TAB_X + coluna * (LADO + ESPACO),
                        TAB_Y + linha * (LADO + ESPACO), LADO, LADO)
 
 
 def indice_clicado(pos):
+    """Devolve o índice da casa clicada ou None se for fora do tabuleiro."""
     for indice in range(9):
         if casa_retangulo(indice).collidepoint(pos):
             return indice
@@ -96,6 +103,7 @@ def indice_clicado(pos):
 
 
 def linha_vencedora(tabuleiro):
+    """Devolve os extremos de uma linha vencedora, se existir."""
     for a, b, c in LINHAS_VITORIA:
         if tabuleiro[a] != " " and tabuleiro[a] == tabuleiro[b] == tabuleiro[c]:
             return a, c
@@ -103,10 +111,12 @@ def linha_vencedora(tabuleiro):
 
 
 def centro_casa(indice):
+    """Devolve as coordenadas do centro de uma casa do tabuleiro."""
     return casa_retangulo(indice).center
 
 
 def barra_estado(superficie, tabuleiro, resultado, vez_pc, dificuldade):
+    """Mostra o estado da partida e a dificuldade selecionada."""
     caixa(superficie, pygame.Rect(73, 99, 505, 56), PAINEL, (43, 62, 92), 15)
     if resultado == "X":
         mensagem, cor = "GANHASTE!", VERDE

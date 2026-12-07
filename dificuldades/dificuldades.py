@@ -7,6 +7,7 @@ from regras_e_tabuleiro.regras_e_tabuleiro import (
 
 
 def jogada_aleatoria(tabuleiro):
+    """Devolve uma jogada aleatória entre as casas livres."""
     livres = obter_posicoes_livres(tabuleiro)
     if livres:
         return random.choice(livres)
@@ -25,6 +26,7 @@ def procurar_jogada_vencedora(tabuleiro, simbolo):
 
 
 def jogada_estrategica(tabuleiro, simbolo_pc="O", simbolo_humano="X"):
+    """Devolve uma jogada estratégica com base no tabuleiro e nos símbolos."""
     
     livres = obter_posicoes_livres(tabuleiro)
     if not livres:
@@ -63,6 +65,7 @@ def jogada_estrategica(tabuleiro, simbolo_pc="O", simbolo_humano="X"):
 
 
 def escolher_jogada(tabuleiro, dificuldade, simbolo_pc="O", simbolo_humano="X"):
+    """Escolhe a jogada do computador com base na dificuldade."""
     if dificuldade == "facil":
         return jogada_aleatoria(tabuleiro)
     return jogada_estrategica(tabuleiro, simbolo_pc, simbolo_humano)

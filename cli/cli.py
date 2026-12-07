@@ -1,4 +1,5 @@
 def mostrar_cabecalho():
+    """Apresenta o título e a identificação do jogo no terminal."""
     print("\n" + "=" * 35)
     print("       TicTacPy - Sprint 2")
     print("          Jogo do Galo")
@@ -6,6 +7,7 @@ def mostrar_cabecalho():
 
 
 def mostrar_tabuleiro(tabuleiro):
+    """Mostra o tabuleiro, indicando os números das casas livres."""
     casas = []
     for posicao in range(9):
         if tabuleiro[posicao] == " ":
@@ -23,6 +25,7 @@ def mostrar_tabuleiro(tabuleiro):
 
 
 def menu_principal():
+    """Apresenta o menu principal e devolve a opção introduzida."""
     mostrar_cabecalho()
     print("1. Jogar contra o computador")
     print("2. Ver estatísticas")
@@ -31,6 +34,7 @@ def menu_principal():
 
 
 def escolher_dificuldade(dificuldade_anterior):
+    """Pede uma dificuldade e permite manter a escolha anterior."""
     print("\nEscolhe a dificuldade:")
     print("1. Fácil - computador joga ao acaso")
     print("2. Médio - computador usa uma estratégia")
@@ -47,6 +51,7 @@ def escolher_dificuldade(dificuldade_anterior):
 
 
 def pedir_jogada_humano():
+    """Pede uma posição válida ao jogador e devolve o índice da casa."""
     while True:
         resposta = input("Em que casa queres jogar? (1-9): ").strip()
         if resposta.isdigit() and 1 <= int(resposta) <= 9:
