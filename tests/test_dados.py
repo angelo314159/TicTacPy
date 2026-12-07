@@ -1,4 +1,6 @@
-"""Testes JSON num ficheiro temporário (sem apagar dados verdadeiros)."""
+"""
+Testes JSON num ficheiro temporário (sem apagar dados verdadeiros).
+"""
 
 import json
 
@@ -16,7 +18,12 @@ def test_historico_e_estatisticas(tmp_path, monkeypatch):
     dados.guardar_partida("empate", "facil")
 
     resultado = dados.obter_estatisticas()
-    assert resultado == {"total": 3, "vitorias": 1, "derrotas": 1, "empates": 1}
+    assert resultado == {
+        "total": 3,
+        "vitorias": 1,
+        "derrotas": 1,
+        "empates": 1,
+    }
     assert ficheiro_teste.exists()
 
 
@@ -35,19 +42,27 @@ def test_estatisticas_ignoram_entradas_invalidas(tmp_path, monkeypatch):
     ficheiro_teste.write_text(conteudo, encoding="utf-8")
 
     assert dados.obter_estatisticas() == {
-        "total": 3, "vitorias": 1, "derrotas": 1, "empates": 1,
+        "total": 3,
+        "vitorias": 1,
+        "derrotas": 1,
+        "empates": 1,
     }
     assert ficheiro_teste.read_text(encoding="utf-8") == conteudo
 
 
-def test_estatisticas_com_historico_so_com_entradas_invalidas(tmp_path, monkeypatch):
+def test_estatisticas_com_historico_so_com_entradas_invalidas(
+    tmp_path, monkeypatch
+):
     """Devolve estatísticas a zero quando não há partidas válidas."""
     ficheiro_teste = tmp_path / "dados.json"
     monkeypatch.setattr(dados, "FICHEIRO_DADOS", ficheiro_teste)
     ficheiro_teste.write_text('{"historico": [null, 42]}', encoding="utf-8")
 
     assert dados.obter_estatisticas() == {
-        "total": 0, "vitorias": 0, "derrotas": 0, "empates": 0,
+        "total": 0,
+        "vitorias": 0,
+        "derrotas": 0,
+        "empates": 0,
     }
 
 

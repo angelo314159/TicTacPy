@@ -1,6 +1,7 @@
 """Botões com programação orientada a objetos e herança."""
 
 import pygame
+
 from grafico.desenho import PAINEL_CLARO, BRANCO, CIANO, caixa, texto, brilho
 
 
@@ -22,13 +23,17 @@ class Botao:
         fundo = (33, 75, 96) if sobre else PAINEL_CLARO
         borda = CIANO if sobre or selecionado else (49, 69, 102)
         caixa(superficie, self.area, fundo, borda, 14)
-        texto(superficie, self.legenda, 18, BRANCO,
-              self.area.centerx, self.area.centery,
-              centro=True, negrito=True)
+        texto(
+            superficie, self.legenda, 18, BRANCO,
+            self.area.centerx, self.area.centery,
+            centro=True, negrito=True,
+        )
 
 
 class BotaoNeon(Botao):
-    """Herda Botao, acrescenta uma cor de contorno e um efeito luminoso."""
+    """
+    Herda Botao, acrescenta uma cor de contorno e um efeito luminoso.
+    """
 
     def __init__(self, x, y, largura, altura, legenda, cor=CIANO):
         """Inicializa o botão base e define a cor do efeito néon."""

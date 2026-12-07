@@ -29,7 +29,9 @@ def test_computador_responde_na_altura_certa(tmp_path, monkeypatch):
 
 
 def test_repor_estatisticas_preserva_dificuldade(tmp_path, monkeypatch):
-    """Verifica que repor as estatísticas preserva a dificuldade escolhida."""
+    """
+    Verifica que repor as estatísticas preserva a dificuldade escolhida.
+    """
     monkeypatch.setattr(dados, "FICHEIRO_DADOS", tmp_path / "partidas.json")
     dados.guardar_partida("humano", "medio")
     dados.guardar_preferencia("medio")

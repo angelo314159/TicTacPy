@@ -11,18 +11,26 @@ def dados_iniciais():
 
 
 def carregar_dados():
-    """Carrega os dados do ficheiro JSON ou utiliza os valores iniciais."""
+    """
+    Carrega os dados do ficheiro JSON ou utiliza os valores iniciais.
+    """
     if not FICHEIRO_DADOS.exists():
         return dados_iniciais()
     try:
         with FICHEIRO_DADOS.open("r", encoding="utf-8") as ficheiro:
             dados = json.load(ficheiro)
-        if isinstance(dados, dict) and isinstance(dados.get("historico"), list):
+        if (
+            isinstance(dados, dict)
+            and isinstance(dados.get("historico"), list)
+        ):
             if not isinstance(dados.get("preferencias"), dict):
                 dados["preferencias"] = {}
             return dados
     except (OSError, json.JSONDecodeError):
-        print("Aviso: não foi possível ler os dados. Será usado um histórico novo.")
+        print(
+            "Aviso: não foi possível ler os dados. "
+            "Será usado um histórico novo."
+        )
     return dados_iniciais()
 
 
@@ -65,7 +73,9 @@ def obter_estatisticas():
     return {
         "total": len(partidas),
         "vitorias": sum(1 for p in partidas if p.get("vencedor") == "humano"),
-        "derrotas": sum(1 for p in partidas if p.get("vencedor") == "computador"),
+        "derrotas": sum(
+            1 for p in partidas if p.get("vencedor") == "computador"
+        ),
         "empates": sum(1 for p in partidas if p.get("vencedor") == "empate"),
     }
 

@@ -1,6 +1,7 @@
 """Interface do TicTacPy: janela, eventos, menus e tabuleiro."""
 
 import pygame
+
 from grafico.botoes import Botao, BotaoNeon
 from grafico.jogo import Jogo
 from grafico.desenho import (
@@ -10,11 +11,14 @@ from grafico.desenho import (
     centro_casa, linha_vencedora, barra_estado, painel_estatisticas,
 )
 
+
 class Interface:
     """Coordena a janela, os eventos do rato e o desenho no ecrã."""
 
     def __init__(self):
-        """Inicializa a janela, o estado do jogo e os botões da interface."""
+        """
+        Inicializa a janela, o estado do jogo e os botões da interface.
+        """
         pygame.init()
         pygame.display.set_caption("TicTacPy | Neon Edition — v0.3")
         self.janela = pygame.display.set_mode((LARGURA, ALTURA))
@@ -30,13 +34,16 @@ class Interface:
         self.confirmar_reposicao = False
         self.erro_reposicao = ""
         self.cancelar_reset = Botao(273, 419, 222, 54, "CANCELAR")
-        self.confirmar_reset = BotaoNeon(517, 419, 268, 54, "APAGAR HISTÓRICO", ROSA)
+        self.confirmar_reset = BotaoNeon(
+            517, 419, 268, 54, "APAGAR HISTÓRICO", ROSA
+        )
         self.facil = Botao(646, 511, 145, 52, "FÁCIL")
         self.medio = Botao(806, 511, 145, 52, "MÉDIO")
 
     def tratar_clique(self, posicao, momento):
         """Executa a ação associada ao botão ou à casa clicada."""
-        # Enquanto a confirmação está aberta, não se pode jogar nem mudar de ecrã.
+        # Enquanto a confirmação está aberta, não se pode jogar
+        # nem mudar de ecrã.
         if self.confirmar_reposicao:
             if self.cancelar_reset.foi_clicado(posicao):
                 self.confirmar_reposicao = False
@@ -44,7 +51,9 @@ class Interface:
                 if self.jogo.repor_estatisticas():
                     self.confirmar_reposicao = False
                 else:
-                    self.erro_reposicao = "Erro: não foi possível guardar o ficheiro JSON."
+                    self.erro_reposicao = (
+                        "Erro: não foi possível guardar o ficheiro JSON."
+                    )
             return
 
         if self.estado == "menu":
@@ -74,7 +83,10 @@ class Interface:
         for evento in pygame.event.get():
             if evento.type == pygame.QUIT:
                 self.ativo = False
-            elif evento.type == pygame.KEYDOWN and evento.key == pygame.K_ESCAPE:
+            elif (
+                evento.type == pygame.KEYDOWN
+                and evento.key == pygame.K_ESCAPE
+            ):
                 if self.confirmar_reposicao:
                     self.confirmar_reposicao = False
                 elif self.estado == "jogo":
@@ -98,14 +110,20 @@ class Interface:
         texto(self.janela, "Versão 0.3", 14, SUAVE, 525, 613, centro=True)
 
     def desenhar_jogo(self, rato, momento):
-        """Desenha o tabuleiro, o estado da partida e as estatísticas."""
+        """
+        Desenha o tabuleiro, o estado da partida e as estatísticas.
+        """
         jogo = self.jogo
         barra_estado(self.janela, jogo.tabuleiro, jogo.resultado,
                      jogo.vez_pc, jogo.dificuldade)
         for indice in range(9):
             area = casa_retangulo(indice)
-            sobre = (area.collidepoint(rato) and jogo.tabuleiro[indice] == " "
-                     and not jogo.vez_pc and jogo.resultado is None)
+            sobre = (
+                area.collidepoint(rato)
+                and jogo.tabuleiro[indice] == " "
+                and not jogo.vez_pc
+                and jogo.resultado is None
+            )
             fundo = (28, 54, 80) if sobre else PAINEL_CLARO
             borda = CIANO if sobre else (52, 74, 109)
             caixa(self.janela, area, fundo, borda, 18)
@@ -113,8 +131,9 @@ class Interface:
                 brilho(self.janela, area.center, CIANO, 58)
             simbolo = jogo.tabuleiro[indice]
             if simbolo != " ":
-                progresso = min(1.0, max(0.0,
-                               (momento - jogo.hora_animacao[indice]) / 200))
+                progresso = min(
+                    1.0, max(0.0, (momento - jogo.hora_animacao[indice]) / 200)
+                )
                 if simbolo == "X":
                     desenhar_x(self.janela, area.center, CIANO, progresso)
                 else:
@@ -137,7 +156,8 @@ class Interface:
         self.novo.desenhar(self.janela, rato)
         self.menu.desenhar(self.janela, rato)
         self.repor.desenhar(self.janela, rato)
-        # A última linha do tabuleiro acaba em y=584: legenda totalmente por baixo.
+        # A última linha do tabuleiro acaba em y=584: legenda
+        # totalmente por baixo.
         texto(self.janela, "X = Jogador    O = Computador", 14, SUAVE, 95, 595)
 
     def desenhar_confirmacao(self, rato):
@@ -153,15 +173,19 @@ class Interface:
               18, BRANCO, 237, 294)
         texto(self.janela, "As vitórias, derrotas e empates ficam a zero.",
               16, SUAVE, 237, 327)
-        texto(self.janela, "A dificuldade mantém-se e começa uma nova partida.",
-              15, SUAVE, 237, 356)
+        texto(
+            self.janela, "A dificuldade mantém-se e começa uma nova partida.",
+            15, SUAVE, 237, 356,
+        )
         if self.erro_reposicao:
             texto(self.janela, self.erro_reposicao, 14, ROSA, 237, 393)
         self.cancelar_reset.desenhar(self.janela, rato)
         self.confirmar_reset.desenhar(self.janela, rato)
 
     def executar(self):
-        """Executa o ciclo principal da interface até o utilizador sair."""
+        """
+        Executa o ciclo principal da interface até o utilizador sair.
+        """
         while self.ativo:
             momento = pygame.time.get_ticks()
             rato = pygame.mouse.get_pos()

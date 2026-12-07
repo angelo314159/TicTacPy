@@ -55,5 +55,5 @@ def pedir_jogada_humano():
     while True:
         resposta = input("Em que casa queres jogar? (1-9): ").strip()
         if resposta.isdigit() and 1 <= int(resposta) <= 9:
-            return int(resposta) - 1  
+            return int(resposta) - 1
         print("Jogada inválida. Introduz um número de 1 a 9.")

@@ -28,9 +28,15 @@ def test_limites_do_tabuleiro():
 
 
 def test_vitoria_horizontal_e_diagonal():
-    """Verifica a deteção de vitórias em linhas horizontais e diagonais."""
-    assert verificar_vencedor(["X", "X", "X", " ", "O", " ", "O", " ", " "]) == "X"
-    assert verificar_vencedor(["O", "X", "X", "X", "O", " ", " ", " ", "O"]) == "O"
+    """
+    Verifica a deteção de vitórias em linhas horizontais e diagonais.
+    """
+    assert verificar_vencedor(
+        ["X", "X", "X", " ", "O", " ", "O", " ", " "]
+    ) == "X"
+    assert verificar_vencedor(
+        ["O", "X", "X", "X", "O", " ", " ", " ", "O"]
+    ) == "O"
 
 
 def test_empate():

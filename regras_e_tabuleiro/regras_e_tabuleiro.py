@@ -11,7 +11,10 @@ def criar_tabuleiro():
 
 
 def validar_jogada(tabuleiro, posicao):
-    """Verifica se a jogada é válida (posição dentro do tabuleiro e casa livre)."""
+    """
+    Verifica se a jogada é válida (posição dentro do tabuleiro e
+    casa livre).
+    """
     return 0 <= posicao < 9 and tabuleiro[posicao] == " "
 
 
@@ -35,7 +38,10 @@ def obter_posicoes_livres(tabuleiro):
 def verificar_vencedor(tabuleiro):
     """Verifica se há um vencedor ou empate no tabuleiro."""
     for a, b, c in LINHAS_VITORIA:
-        if tabuleiro[a] != " " and tabuleiro[a] == tabuleiro[b] == tabuleiro[c]:
+        if (
+            tabuleiro[a] != " "
+            and tabuleiro[a] == tabuleiro[b] == tabuleiro[c]
+        ):
             return tabuleiro[a]
     if " " not in tabuleiro:
         return "empate"

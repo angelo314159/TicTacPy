@@ -4,7 +4,9 @@ A lógica das jogadas continua nos módulos originais do Sprint 2.
 """
 
 import math
+
 import pygame
+
 from regras_e_tabuleiro.regras_e_tabuleiro import LINHAS_VITORIA
 
 LARGURA, ALTURA = 1050, 700
@@ -22,6 +24,7 @@ TAB_X, TAB_Y, LADO, ESPACO = 82, 176, 128, 12
 
 _fontes = {}  # Guarda as fontes já criadas.
 
+
 def fonte(tamanho, negrito=False):
     """Escolhe uma fonte que já esteja instalada no computador."""
     chave = (tamanho, negrito)
@@ -30,7 +33,9 @@ def fonte(tamanho, negrito=False):
     return _fontes[chave]
 
 
-def texto(superficie, mensagem, tamanho, cor, x, y, centro=False, negrito=False):
+def texto(
+    superficie, mensagem, tamanho, cor, x, y, centro=False, negrito=False
+):
     """Escreve uma mensagem na superfície, na posição indicada."""
     imagem = fonte(tamanho, negrito).render(str(mensagem), True, cor)
     retangulo = imagem.get_rect()
@@ -45,7 +50,9 @@ def caixa(superficie, retangulo, cor, contorno=None, raio=20):
     """Desenha uma caixa arredondada com contorno opcional."""
     pygame.draw.rect(superficie, cor, retangulo, border_radius=raio)
     if contorno is not None:
-        pygame.draw.rect(superficie, contorno, retangulo, width=1, border_radius=raio)
+        pygame.draw.rect(
+            superficie, contorno, retangulo, width=1, border_radius=raio
+        )
 
 
 def brilho(superficie, centro, cor, raio):
@@ -53,8 +60,13 @@ def brilho(superficie, centro, cor, raio):
     tamanho = raio * 2 + 20
     camada = pygame.Surface((tamanho, tamanho), pygame.SRCALPHA)
     for escala, alfa in ((1.0, 10), (0.72, 15), (0.46, 22)):
-        pygame.draw.circle(camada, (*cor, alfa), (tamanho // 2, tamanho // 2), int(raio * escala))
-    superficie.blit(camada, (centro[0] - tamanho // 2, centro[1] - tamanho // 2))
+        pygame.draw.circle(
+            camada, (*cor, alfa), (tamanho // 2, tamanho // 2),
+            int(raio * escala),
+        )
+    superficie.blit(
+        camada, (centro[0] - tamanho // 2, centro[1] - tamanho // 2)
+    )
 
 
 def gradiente(superficie):
@@ -83,19 +95,25 @@ def desenhar_x(superficie, centro, cor, progresso):
 def desenhar_o(superficie, centro, cor, progresso):
     """Desenha um O progressivamente, formando um arco."""
     if progresso > 0:
-        pygame.draw.arc(superficie, cor, (centro[0] - 34, centro[1] - 34, 68, 68),
-                        0, 2 * math.pi * min(progresso, 0.999), 9)
+        pygame.draw.arc(
+            superficie, cor, (centro[0] - 34, centro[1] - 34, 68, 68),
+            0, 2 * math.pi * min(progresso, 0.999), 9,
+        )
 
 
 def casa_retangulo(indice):
     """Devolve o retângulo correspondente a uma casa do tabuleiro."""
     linha, coluna = divmod(indice, 3)
-    return pygame.Rect(TAB_X + coluna * (LADO + ESPACO),
-                       TAB_Y + linha * (LADO + ESPACO), LADO, LADO)
+    return pygame.Rect(
+        TAB_X + coluna * (LADO + ESPACO),
+        TAB_Y + linha * (LADO + ESPACO), LADO, LADO,
+    )
 
 
 def indice_clicado(pos):
-    """Devolve o índice da casa clicada ou None se for fora do tabuleiro."""
+    """
+    Devolve o índice da casa clicada ou None se for fora do tabuleiro.
+    """
     for indice in range(9):
         if casa_retangulo(indice).collidepoint(pos):
             return indice
@@ -105,7 +123,10 @@ def indice_clicado(pos):
 def linha_vencedora(tabuleiro):
     """Devolve os extremos de uma linha vencedora, se existir."""
     for a, b, c in LINHAS_VITORIA:
-        if tabuleiro[a] != " " and tabuleiro[a] == tabuleiro[b] == tabuleiro[c]:
+        if (
+            tabuleiro[a] != " "
+            and tabuleiro[a] == tabuleiro[b] == tabuleiro[c]
+        ):
             return a, c
     return None
 
@@ -133,10 +154,14 @@ def barra_estado(superficie, tabuleiro, resultado, vez_pc, dificuldade):
     texto(superficie, "NÍVEL " + dificuldade.upper(), 13, SUAVE, 475, 119)
 
 
-
 def painel_estatisticas(superficie, estatisticas):
-    """Apresenta estatísticas; os botões são desenhados pela classe Interface."""
-    caixa(superficie, pygame.Rect(623, 100, 353, 493), PAINEL, (50, 70, 108), 24)
+    """
+    Apresenta estatísticas; os botões são desenhados pela classe
+    Interface.
+    """
+    caixa(
+        superficie, pygame.Rect(623, 100, 353, 493), PAINEL, (50, 70, 108), 24
+    )
     texto(superficie, "PAINEL DE JOGO", 17, SUAVE, 650, 129, negrito=True)
     texto(superficie, "JOGADOR", 15, CIANO, 650, 188, negrito=True)
     texto(superficie, "X", 48, CIANO, 650, 204, negrito=True)

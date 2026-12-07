@@ -2,23 +2,21 @@ from cli.cli import (
     menu_principal,
     mostrar_tabuleiro,
     pedir_jogada_humano,
-    escolher_dificuldade
+    escolher_dificuldade,
 )
-
 from dificuldades.dificuldades import escolher_jogada
-
 from persistência_De_Dados.persistencia_de_dados import (
     carregar_dados,
     guardar_preferencia,
     guardar_partida,
-    mostrar_estatisticas
+    mostrar_estatisticas,
 )
-
 from regras_e_tabuleiro.regras_e_tabuleiro import (
     criar_tabuleiro,
     aplicar_jogada,
-    verificar_vencedor
+    verificar_vencedor,
 )
+
 
 def jogar_partida(dificuldade):
     """Conduz uma partida no terminal com a dificuldade indicada."""
@@ -39,7 +37,9 @@ def jogar_partida(dificuldade):
                 continue
             turno = "computador"
         else:
-            posicao = escolher_jogada(tabuleiro, dificuldade, simbolo_pc, simbolo_humano)
+            posicao = escolher_jogada(
+                tabuleiro, dificuldade, simbolo_pc, simbolo_humano
+            )
             if posicao is not None:
                 aplicar_jogada(tabuleiro, posicao, simbolo_pc)
                 print("O computador jogou na casa", posicao + 1)
@@ -61,7 +61,9 @@ def jogar_partida(dificuldade):
 
 
 def main():
-    """Apresenta o menu e encaminha as opções da aplicação de terminal."""
+    """
+    Apresenta o menu e encaminha as opções da aplicação de terminal.
+    """
     while True:
         opcao = menu_principal()
         if opcao == "1":
