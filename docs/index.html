@@ -101,7 +101,7 @@
     </div>
 
     <div class="stats" aria-label="Resumo do Sprint 3">
-      <div class="stat"><b>17/17</b><span>Testes automáticos aprovados</span></div>
+      <div class="stat"><b>23/23</b><span>Testes automáticos aprovados localmente</span></div>
       <div class="stat"><b>2</b><span>Dificuldades: Fácil e Médio</span></div>
       <div class="stat"><b>Python</b><span>Interface Pygame e dados JSON</span></div>
     </div>
@@ -110,11 +110,11 @@
       <div class="section-top"><span class="label">O projeto</span><h2>Funcionalidades principais</h2><p>A versão gráfica aproveita a lógica modular criada para a versão de terminal no Sprint 2.</p></div>
       <div class="cards">
         <article class="card"><span class="icon" aria-hidden="true">🎮</span><h3>Interface gráfica</h3><p>Menu principal, tabuleiro interativo, botões e animações simples, desenvolvidos com Pygame.</p></article>
-        <article class="card"><span class="icon" aria-hidden="true">🧠</span><h3>Computador adversário</h3><p>No modo Fácil joga aleatoriamente. No Médio usa prioridades para ganhar, bloquear e escolher casas estratégicas.</p></article>
-        <article class="card"><span class="icon" aria-hidden="true">📊</span><h3>Estatísticas</h3><p>Registo de vitórias, derrotas e empates, com histórico persistente em ficheiro JSON.</p></article>
+        <article class="card"><span class="icon" aria-hidden="true">🧠</span><h3>Computador adversário</h3><p>No nível Fácil escolhe uma casa livre ao acaso. No nível Médio, defende-se de ameaças duplas quando ocupa o centro e o jogador tem dois cantos opostos.</p></article>
+        <article class="card"><span class="icon" aria-hidden="true">📊</span><h3>Estatísticas</h3><p>Vitórias, derrotas e empates são calculados a partir do histórico em JSON. Entradas como <code>null</code> e números ficam fora das contagens.</p></article>
         <article class="card"><span class="icon" aria-hidden="true">✅</span><h3>Validação de jogadas</h3><p>Impossibilidade de ocupar casas preenchidas e deteção automática de vitória ou empate.</p></article>
         <article class="card"><span class="icon" aria-hidden="true">🧩</span><h3>Código modular</h3><p>Separação entre regras, dificuldades, persistência de dados e apresentação gráfica.</p></article>
-        <article class="card"><span class="icon" aria-hidden="true">🧪</span><h3>Testes automáticos</h3><p>17 testes com pytest, distribuídos pelas regras, dificuldades, dados e gestão das partidas.</p></article>
+        <article class="card"><span class="icon" aria-hidden="true">🧪</span><h3>Testes automáticos</h3><p>A suite pytest verifica as regras, os níveis de dificuldade, a persistência de dados e a gestão das partidas.</p></article>
       </div>
     </section>
 
@@ -129,11 +129,11 @@
     </section>
 
     <section id="instalar">
-      <div class="section-top"><span class="label">Instalação</span><h2>Executar no computador</h2><p>Exemplo para Windows com Python instalado. Os comandos devem ser executados num terminal.</p></div>
+      <div class="section-top"><span class="label">Instalação</span><h2>Executar no computador</h2><p>A versão gráfica está no ramo <code>sprint-3</code>. Executa os comandos num terminal Windows com Git e Python instalados.</p></div>
       <div class="two">
         <div class="box">
           <h3>1. Obter o código e instalar</h3>
-          <pre><code>git clone -b sprint-3 --single-branch https://github.com/angelo314159/TicTacPy.git
+          <pre><code>git clone --branch sprint-3 https://github.com/angelo314159/TicTacPy.git
 cd TicTacPy
 py -m pip install pygame-ce</code></pre>
         </div>
@@ -153,7 +153,8 @@ py -m pytest -v</code></pre>
         <a class="resource" href="https://github.com/angelo314159/TicTacPy/blob/sprint-3/README.md"><span><strong>README do projeto</strong><small>Resumo, arquitetura e instalação</small></span><span class="arrow" aria-hidden="true">↗</span></a>
         <a class="resource" href="https://github.com/angelo314159/TicTacPy/blob/sprint-3/MANUAL_UTILIZADOR_SPRINT3.md"><span><strong>Manual de utilização</strong><small>Instruções para jogar e gerir estatísticas</small></span><span class="arrow" aria-hidden="true">↗</span></a>
         <a class="resource" href="https://github.com/angelo314159/TicTacPy/blob/sprint-3/DOCUMENTACAO_TECNICA_SPRINT3.md"><span><strong>Documentação técnica</strong><small>Módulos, classes, herança e persistência</small></span><span class="arrow" aria-hidden="true">↗</span></a>
-        <a class="resource" href="https://github.com/angelo314159/TicTacPy/blob/sprint-3/resultados_testes_sprint3.txt"><span><strong>Relatório de testes</strong><small>17 testes pytest aprovados a 06/12/2026</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="resource" href="https://github.com/angelo314159/TicTacPy/blob/sprint-3/resultados_testes_sprint3.txt"><span><strong>Relatório de testes</strong><small>Execução local de 07/12/2026</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="resource" href="https://github.com/angelo314159/TicTacPy/blob/sprint-3/BUGS_SPRINT3.md"><span><strong>Issue #11</strong><small>Erros, correções e pendências</small></span><span class="arrow" aria-hidden="true">↗</span></a>
       </div>
     </section>
 
@@ -162,7 +163,7 @@ py -m pytest -v</code></pre>
       <div class="timeline">
         <div class="milestone"><b>Sprint 1 · Planeamento</b>Proposta, requisitos e organização.</div>
         <div class="milestone"><b>Sprint 2 · v0.2</b>Protótipo funcional no terminal.</div>
-        <div class="milestone current"><b>Sprint 3 · v0.3</b>Interface Pygame, testes e documentação. Release em preparação.</div>
+        <div class="milestone current"><b>Sprint 3 · v0.3</b>Interface Pygame, correções e validação no ramo sprint-3.</div>
         <div class="milestone"><b>Sprint 4 · v1.0</b>Finalização, relatório e apresentação.</div>
       </div>
     </section>

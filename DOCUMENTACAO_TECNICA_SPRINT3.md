@@ -63,7 +63,7 @@ As posições são identificadas por índices de `0` a `8`. O módulo de regras 
 O módulo `dificuldades` disponibiliza dois níveis:
 
 - **Fácil:** escolhe aleatoriamente uma posição livre.
-- **Médio:** tenta ganhar na jogada atual, bloquear uma vitória do adversário e, se necessário, escolher o centro ou um canto antes de recorrer a uma posição livre.
+- **Médio:** tenta ganhar na jogada atual, bloquear uma vitória do adversário ou ocupar o centro. Se já ocupar o centro e o jogador tiver dois cantos opostos, escolhe uma casa lateral livre para impedir uma ameaça dupla. Nos restantes casos, prefere o canto oposto ao do jogador, outro canto ou uma casa livre, por essa ordem.
 
 A função `escolher_jogada()` seleciona a estratégia de acordo com a dificuldade. **Não foi implementado Minimax na versão do Sprint 3.**
 
@@ -110,7 +110,7 @@ Os seus métodos recebem cliques e eventos, desenham os ecrãs e mantêm o ciclo
 
 O módulo de persistência utiliza o ficheiro `persistência_De_Dados/tictacpy_dados.json` para guardar o histórico e as preferências. O histórico contém, por partida, a data, o resultado (`humano`, `computador` ou `empate`) e a dificuldade.
 
-As estatísticas são calculadas a partir do histórico: total de partidas, vitórias, derrotas e empates. A reposição das estatísticas remove os registos do histórico depois de uma confirmação no ecrã, preservando a preferência de dificuldade.
+As estatísticas incluem o total de partidas, vitórias, derrotas e empates. Durante o cálculo, `obter_estatisticas()` seleciona apenas as entradas que são dicionários. Assim, valores como `null` ou números ficam fora de todas as contagens. A consulta preserva o ficheiro JSON e todos os registos. Quando o jogador confirma a reposição das estatísticas no ecrã, o jogo limpa o histórico e preserva a preferência de dificuldade.
 
 Por precaução, o ficheiro com o histórico local não deve ser substituído por outro ficheiro JSON durante a integração no GitHub.
 
@@ -121,26 +121,28 @@ Foram criados testes automáticos com `pytest`, distribuídos por quatro ficheir
 | Ficheiro | Número de testes | Área verificada |
 |---|---:|---|
 | `test_regras.py` | 6 | Criação do tabuleiro, jogadas, limites, vitórias, empate e posições livres. |
-| `test_dificuldades.py` | 6 | Comportamento dos níveis fácil e médio e situações especiais. |
-| `test_dados.py` | 2 | Histórico JSON, estatísticas e preferências. |
+| `test_dificuldades.py` | 10 | Níveis fácil e médio, tabuleiros com uma única casa livre e defesa contra ameaças duplas. |
+| `test_dados.py` | 4 | Histórico JSON, estatísticas e preferências, incluindo históricos com entradas inválidas em ficheiros temporários. |
 | `test_jogo.py` | 3 | Nova partida, resposta do computador e reposição das estatísticas. |
-| **Total** | **17** | |
+| **Total** | **23** | |
 
-**Resultado comunicado na validação local de 6 de dezembro de 2026:** 17 testes aprovados com o comando:
+Na validação local de **7 de dezembro de 2026**, passaram os **23 testes** com o seguinte comando.
 
 ```powershell
-py -m pytest -v
+py -B -m pytest -p no:cacheprovider -v
 ```
 
-O registo detalhado da execução está no ficheiro `resultados_testes_sprint3.txt`, gerado no computador de desenvolvimento.
+O workflow `TicTacPy CI` está configurado para verificar a sintaxe e executar a suite em Ubuntu com Python 3.11 em pushes para `main` e `sprint-3` e em pull requests para `main`. [Relatório da execução local](resultados_testes_sprint3.txt)
 
 Estes testes validam comportamentos do código, mas não substituem a verificação manual da janela gráfica, dos cliques e das animações. A versão gráfica foi também aberta e experimentada localmente.
 
 ## 10. Execução
 
-Na pasta principal do projeto:
+A versão gráfica está no ramo `sprint-3`. Num terminal Windows com Git e Python instalados, obtém esse ramo e executa a aplicação.
 
 ```powershell
+git clone --branch sprint-3 https://github.com/angelo314159/TicTacPy.git
+cd TicTacPy
 py -m pip install pygame-ce pytest
 py main_grafico.py
 ```
@@ -153,6 +155,4 @@ py main.py
 
 ## 11. Estado e trabalho seguinte
 
-Esta documentação descreve a **versão de desenvolvimento do Sprint 3**, ainda por integrar e publicar como release v0.3.
-
-Ficam por concluir ou confirmar antes da entrega: revisão do README, documentação dos casos de teste, publicação das alterações na branch, GitHub Pages e revisão final das Issues. A alternância do primeiro jogador e outras funcionalidades adicionais ficam fora do âmbito desta versão.
+Esta documentação descreve o código disponível no ramo `sprint-3`. As pendências da Issue #11 incluem a revisão final dos bugs críticos e da conformidade com a PEP 8, a revisão das issues do Sprint 2 e a confirmação da execução do workflow atualizado no GitHub. [Registo da Issue #11](BUGS_SPRINT3.md)

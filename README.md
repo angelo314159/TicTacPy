@@ -36,9 +36,10 @@ No nível médio, a ordem de decisão é:
 1. Ganhar imediatamente, quando possível.
 2. Bloquear uma possível vitória do jogador.
 3. Ocupar o centro, se estiver livre.
-4. Escolher um canto oposto ao do jogador.
-5. Escolher um canto livre.
-6. Escolher outra posição disponível.
+4. Escolher uma casa lateral livre se o jogador ocupar dois cantos opostos e o computador ocupar o centro, para evitar uma ameaça dupla.
+5. Escolher um canto oposto ao do jogador.
+6. Escolher um canto livre.
+7. Escolher outra posição disponível.
 
 A versão do Sprint 3 **não inclui Minimax nem um nível difícil**.
 
@@ -123,8 +124,10 @@ A herança permite reutilizar o código dos botões. A interface também utiliza
 
 ### Obter o projeto
 
+A versão gráfica está no ramo `sprint-3`. Com o Git instalado, obtém esse ramo diretamente:
+
 ```powershell
-git clone https://github.com/angelo314159/TicTacPy.git
+git clone --branch sprint-3 https://github.com/angelo314159/TicTacPy.git
 cd TicTacPy
 ```
 
@@ -162,12 +165,14 @@ Os testes estão distribuídos por quatro áreas:
 | Área | Testes |
 |---|---:|
 | Regras e tabuleiro | 6 |
-| Dificuldades | 6 |
-| Persistência de dados | 2 |
+| Dificuldades | 10 |
+| Persistência de dados | 4 |
 | Gestão das partidas | 3 |
-| **Total** | **17** |
+| **Total** | **23** |
 
-Na execução local comunicada em **6 de dezembro de 2026**, os **17 testes passaram**. O resultado detalhado foi guardado em `resultados_testes_sprint3.txt`.
+Na execução local de **7 de dezembro de 2026**, os **23 testes passaram**. A suite inclui casos de ameaças duplas no nível médio e de históricos JSON com entradas inválidas. O cálculo das estatísticas ignora entradas que não sejam dicionários e preserva o histórico guardado. [Relatório da execução](resultados_testes_sprint3.txt)
+
+O workflow de GitHub Actions está configurado para executar os testes em pushes para `main` e `sprint-3` e em pull requests para `main`.
 
 Também foi realizada uma verificação manual da interface Pygame. Os testes automáticos não substituem a validação visual dos ecrãs, cliques e animações.
 
@@ -176,6 +181,7 @@ Também foi realizada uma verificação manual da interface Pygame. Os testes au
 - [Manual de utilização preliminar](MANUAL_UTILIZADOR_SPRINT3.md)
 - [Documentação técnica preliminar](DOCUMENTACAO_TECNICA_SPRINT3.md)
 - [Resultados dos testes](resultados_testes_sprint3.txt)
+- [Erros, correções e pendências da Issue #11](BUGS_SPRINT3.md)
 
 ## 9. Planeamento
 
@@ -188,7 +194,7 @@ Também foi realizada uma verificação manual da interface Pygame. Os testes au
 
 ### Estado do Sprint 3
 
-O desenvolvimento local inclui a interface Pygame, classes, herança e testes automáticos. A integração no GitHub, a atualização do GitHub Pages e a publicação da release `v0.3` serão concluídas após a validação da equipa.
+O ramo `sprint-3` inclui a interface Pygame e as correções do nível médio e das estatísticas. A revisão final da equipa está pendente. [Registo da Issue #11](BUGS_SPRINT3.md)
 
 ## 10. Contexto académico
 

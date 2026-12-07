@@ -2,7 +2,7 @@ name: TicTacPy CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, sprint-3 ]
   pull_request:
     branches: [ main ]
 
@@ -26,8 +26,8 @@ jobs:
       - name: Executar testes (se existirem)
         run: |
           if [ -d "tests" ]; then
-            pip install pytest
-            pytest
+            python -m pip install pytest
+            python -m pytest
           else
             echo "Pasta tests/ ainda não criada (prevista para a Sprint 3)."
           fi

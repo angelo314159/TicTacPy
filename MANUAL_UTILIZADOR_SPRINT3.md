@@ -11,11 +11,18 @@ A versão 0.3 acrescenta uma interface gráfica com Pygame, mantendo as regras, 
 
 ## 2. Requisitos
 
-- Computador com Python instalado.
+- Computador com Python e Git instalados.
 - Biblioteca `pygame-ce` para executar a versão gráfica.
 - Terminal do VS Code ou do Windows aberto na pasta principal do projeto.
 
 ## 3. Instalação e execução
+
+A versão gráfica está no ramo `sprint-3`. Para obter o projeto, executa estes comandos num terminal:
+
+```powershell
+git clone --branch sprint-3 https://github.com/angelo314159/TicTacPy.git
+cd TicTacPy
+```
 
 1. Abrir a pasta do TicTacPy no VS Code.
 2. Abrir o terminal na pasta que contém os ficheiros `main.py` e `main_grafico.py`.
@@ -99,7 +106,7 @@ A tecla **Esc** permite regressar ao menu durante uma partida; no menu principal
 Instalar a biblioteca com `py -m pip install pygame-ce`.
 
 **Aparece `can't open file 'main_grafico.py'`.**  
-Confirmar que o terminal está aberto na pasta principal do TicTacPy.
+Confirmar que o terminal está aberto na pasta principal do TicTacPy e que o ramo ativo é `sprint-3`.
 
 **Os módulos do projeto não são encontrados.**  
 Confirmar que as pastas `grafico`, `dificuldades`, `regras_e_tabuleiro` e `persistência_De_Dados` estão na mesma pasta principal do projeto.
