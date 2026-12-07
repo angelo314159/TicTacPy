@@ -1,5 +1,7 @@
 """Testes das dificuldades já existentes no Sprint 2."""
 
+import pytest
+
 from dificuldades.dificuldades import escolher_jogada, procurar_jogada_vencedora
 
 
@@ -32,6 +34,26 @@ def test_tabuleiro_sem_espaco():
     tabuleiro = ["X", "O", "X", "X", "O", "O", "O", "X", "X"]
     assert escolher_jogada(tabuleiro, "facil") is None
     assert escolher_jogada(tabuleiro, "medio") is None
+
+
+@pytest.mark.parametrize("dificuldade", ["facil", "medio"])
+def test_tabuleiro_com_uma_casa_livre(dificuldade):
+    """Verifica que ambos os níveis escolhem a única casa ainda livre."""
+    tabuleiro = ["X", "O", "X", "X", "O", "X", "O", " ", "X"]
+    assert escolher_jogada(tabuleiro, dificuldade) == 7
+
+
+@pytest.mark.parametrize(
+    "tabuleiro",
+    [
+        ["X", " ", " ", " ", "O", " ", " ", " ", "X"],
+        [" ", " ", "X", " ", "O", " ", "X", " ", " "],
+    ],
+)
+def test_medio_bloqueia_armadilha_dupla(tabuleiro, monkeypatch):
+    """Verifica que o Médio joga num lado contra cantos opostos do adversário."""
+    monkeypatch.setattr("dificuldades.dificuldades.random.choice", lambda opcoes: opcoes[0])
+    assert escolher_jogada(tabuleiro, "medio") in (1, 3, 5, 7)
 
 
 def test_procura_vitoria_nao_altera_tabuleiro():

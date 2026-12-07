@@ -26,33 +26,52 @@ def procurar_jogada_vencedora(tabuleiro, simbolo):
 
 
 def jogada_estrategica(tabuleiro, simbolo_pc="O", simbolo_humano="X"):
-    """Devolve uma jogada estratégica com base no tabuleiro e nos símbolos."""
+    """Escolhe a jogada média por prioridades, evitando ameaças de garfo."""
     
     livres = obter_posicoes_livres(tabuleiro)
     if not livres:
         return None
 
     
+    # Ganha imediatamente antes de considerar qualquer outra prioridade.
     posicao = procurar_jogada_vencedora(tabuleiro, simbolo_pc)
     if posicao is not None:
         return posicao
 
     
+    # Se não puder ganhar, impede uma vitória imediata do adversário.
     posicao = procurar_jogada_vencedora(tabuleiro, simbolo_humano)
     if posicao is not None:
         return posicao
 
     
+    # O centro pertence a mais linhas de vitória do que qualquer outra casa.
     if 4 in livres:
         return 4
 
-    
+    # Contra dois cantos opostos, jogar num lado impede o garfo do adversário.
+    cantos_opostos_jogador = ((0, 8), (2, 6))
+    tem_cantos_opostos = False
+    for a, b in cantos_opostos_jogador:
+        if tabuleiro[a] == tabuleiro[b] == simbolo_humano:
+            tem_cantos_opostos = True
+            break
+    if tabuleiro[4] == simbolo_pc and tem_cantos_opostos:
+        lados_livres = []
+        for posicao in (1, 3, 5, 7):
+            if posicao in livres:
+                lados_livres.append(posicao)
+        if lados_livres:
+            return random.choice(lados_livres)
+
+    # Depois de defender o garfo, procura o canto oposto ao do adversário.
     cantos_opostos = [(0, 8), (2, 6), (6, 2), (8, 0)]
     for canto_jogador, canto_oposto in cantos_opostos:
         if tabuleiro[canto_jogador] == simbolo_humano and canto_oposto in livres:
             return canto_oposto
 
     
+    # Sem ameaças imediatas, prefere um canto; por fim, escolhe outra casa livre.
     cantos_livres = []
     for posicao in (0, 2, 6, 8):
         if posicao in livres:
