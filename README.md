@@ -178,6 +178,8 @@ Também foi realizada uma verificação manual da interface Pygame. Os testes au
 
 ## 8. Documentação
 
+O [site oficial no GitHub Pages](https://angelo314159.github.io/TicTacPy/) apresenta a documentação do projeto. O jogo é executado localmente em Python, conforme a secção de instalação e execução.
+
 - [Manual de utilização preliminar](MANUAL_UTILIZADOR_SPRINT3.md)
 - [Documentação técnica preliminar](DOCUMENTACAO_TECNICA_SPRINT3.md)
 - [Resultados dos testes](resultados_testes_sprint3.txt)
